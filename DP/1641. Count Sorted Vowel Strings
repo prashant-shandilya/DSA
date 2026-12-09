@@ -1,0 +1,31 @@
+Given an integer n, return the number of strings of length n that consist only of vowels (a, e, i, o, u) and are lexicographically sorted.
+
+Input:
+int n = 2;
+
+Output: 15
+Explanation: The 15 sorted strings that consist of vowels only are
+["aa","ae","ai","ao","au","ee","ei","eo","eu","ii","io","iu","oo","ou","uu"].
+Note that "ea" is not a valid string since 'e' comes after 'a' in the alphabet.
+
+ vector<int> dp = {0,1,1,1,1,1};
+        for (int i = 1; i <= n; ++i)
+            for (int k = 1; k <= 5; ++k)
+                dp[k] += dp[k - 1];
+        return dp[5]; 
+
+
+here the dp array is such that :- it  is the count of words that ends with a given vowel.
+a e i o u
+1 1 1 1 1
+1 2 3 4 5
+aa, ae ee, ai ei ii, ao eo io oo , au eu iu ou uu
+
+Think about the strings ending with each vowel.
+- Strings ending with a: Only aa.
+- Strings ending with e: ae, ee.
+- Strings ending with i: ai, ei, ii.
+- Strings ending with o: ao, eo, io, oo.
+- Strings ending with u: au, eu, iu, ou, uu.
+Therefore, the new DP array becomes:
+dp = [1, 2, 3, 4, 5]
