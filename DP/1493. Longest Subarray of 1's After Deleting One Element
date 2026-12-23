@@ -1,0 +1,31 @@
+You are given a binary array nums, you should delete one element from it.
+
+Return the size of the longest non-empty subarray containing only 1's in the resulting array. Return 0 if there is no such subarray.
+
+Input: nums = [0,1,1,1,0,1,1,0,1]
+Output: 5
+Explanation: After deleting the number in position 4, [0,1,1,1,1,1,0,1] longest subarray with value of 1's is [1,1,1,1,1].
+
+ const dp = []
+    let count = 0;
+
+    for (let i = 0; i < nums.length; i++) {
+        if (nums[i]) {
+            count++;
+        } else {
+            dp.push(count);
+            count = 0;
+        }
+    }
+
+    dp.push(count);
+
+    let max = 0;
+
+    if (dp.length === 1) return dp[0] - 1;
+
+    for (let i = 0; i < dp.length - 1; i++) {
+        max = Math.max(max, dp[i] + dp[i + 1])
+    }
+
+    return max;
