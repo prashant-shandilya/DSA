@@ -1,0 +1,36 @@
+You are given a string s consisting only of characters 'a' and 'b'​​​​.
+
+You can delete any number of characters in s to make s balanced. s is balanced if there is no pair of indices (i,j) such that i < j and s[i] = 'b' and s[j]= 'a'.
+
+Return the minimum number of deletions needed to make s balanced.
+
+Input: s = "aababbab"
+Output: 2
+Explanation: You can either:
+Delete the characters at 0-indexed positions 2 and 6 ("aababbab" -> "aaabbb"), or
+Delete the characters at 0-indexed positions 3 and 6 ("aababbab" -> "aabbbb").
+
+dp\(i\) = minimum number of deletions required to make the first i characters of the string balanced.
+
+class Solution {
+    public int minimumDeletions(String s) {
+        int l = s.length();
+		//dp stores number of chars to remove to make s.substring(0, i) valid
+        int[] dp = new int[l + 1];
+        int bcount = 0;
+        for (int i = 0; i < l; i++) {
+            if (s.charAt(i) == 'a') {
+               //Here we can choose to delete the a by adding one more move required in the dp[i+1] position.
+               //or we can choose to delete the b preceeding this a.
+                dp[i + 1] = Math.min(dp[i] + 1, bcount);
+            } else {
+                //since it is always valid to append 'b' if substring before current i is valid, so just copy whatever makes substring before i valid which is dp[i];
+                // suppose we have bbaaaabb adding one more b at the end does not mean we need to delete this character as well. 
+                dp[i + 1] = dp[i];
+                bcount++;
+            }
+        }
+        
+        return dp[l];
+    }
+}
